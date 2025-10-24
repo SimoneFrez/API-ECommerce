@@ -1,4 +1,4 @@
-package br.com.ecommerce.api_ecommerce.entity;	
+package br.com.ecommerce.api_ecommerce.entity;
 
 import br.com.ecommerce.api_ecommerce.dto.ClienteInsertDTO;
 import jakarta.persistence.*;
@@ -36,7 +36,7 @@ public class Cliente {
         this.endereco = endereco;
     }
 
-
+    // Construtor padrão (obrigatório pelo JPA)
     public Cliente() {}
 
     public Cliente(ClienteInsertDTO dto) {
