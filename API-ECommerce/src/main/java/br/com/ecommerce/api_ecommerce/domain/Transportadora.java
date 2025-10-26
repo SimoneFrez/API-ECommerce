@@ -1,6 +1,5 @@
 package br.com.ecommerce.api_ecommerce.domain;
 
-
 import java.io.Serializable;
 
 import jakarta.persistence.Column;
@@ -13,23 +12,56 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Data 
-@NoArgsConstructor 
-@AllArgsConstructor 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "tb_transportadora")
 public class Transportadora implements Serializable {
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
-    @Column(nullable = false) 
-    private String nome;
-    
-    private String telefone;
+	@Column(nullable = false)
+	private String nome;
 
-    @Column(name = "taxa_base_frete", nullable = false)
-    private Double taxaBaseFrete; 
+	private String telefone;
+
+	@Column(name = "taxa_base_frete", nullable = false)
+	private Double taxaBaseFrete;
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getNome() {
+		return nome;
+	}
+
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
+
+	public String getTelefone() {
+		return telefone;
+	}
+
+	public void setTelefone(String telefone) {
+		this.telefone = telefone;
+	}
+
+	public Double getTaxaBaseFrete() {
+		return taxaBaseFrete;
+	}
+
+	public void setTaxaBaseFrete(Double taxaBaseFrete) {
+		this.taxaBaseFrete = taxaBaseFrete;
+	}
+
 }
