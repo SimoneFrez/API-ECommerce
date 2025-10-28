@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.ecommerce.api_ecommerce.domain.Produto;
@@ -49,5 +50,18 @@ public class ProdutoController {
 	public ResponseEntity<Void> deletar(@PathVariable Long id) {
 		produtoService.deletar(id);
 		return ResponseEntity.noContent().build();
+	}
+
+	// ✅ rota para listar produtos em promoção
+	@GetMapping("/promocoes")
+	public ResponseEntity<List<ProdutoDTO>> listarPromocoes() {
+		List<ProdutoDTO> produtos = produtoService.listarEmPromocao();
+		return ResponseEntity.ok(produtos);
+	}
+
+	// ✅ rota para listar produtos com estoque baixo
+	@GetMapping("/estoque-baixo/{limite}")
+	public ResponseEntity<List<ProdutoDTO>> listarEstoqueBaixo(@PathVariable Integer limite) {
+		return ResponseEntity.ok(produtoService.listarEstoqueBaixo(limite));
 	}
 }

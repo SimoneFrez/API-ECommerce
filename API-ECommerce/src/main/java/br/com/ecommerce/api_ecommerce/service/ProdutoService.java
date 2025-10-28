@@ -85,6 +85,61 @@ public class ProdutoService {
 				.orElseThrow(() -> new RuntimeException("Produto não encontrado"));
 		produtoRepository.delete(produto);
 	}
-	
+
+	// lista produtos em promoção (quando o preço atual é menor que o original)
+	public List<ProdutoDTO> listarEmPromocao() {
+		return produtoRepository.findAll().stream()
+				.filter(p -> p.getPrecoOriginal() != null && p.getPreco() < p.getPrecoOriginal()).map(p -> {
+					ProdutoDTO dto = new ProdutoDTO();
+					dto.setId(p.getId());
+					dto.setNome(p.getNome());
+					dto.setDescricao(p.getDescricao());
+					dto.setPreco(p.getPreco());
+					dto.setEstoque(p.getEstoque());
+					dto.setCategoriaId(p.getCategoria().getId());
+					dto.setCategoriaNome(p.getCategoria().getNome());
+					return dto;
+				}).toList();
+	}
+
+	// lista produtos com estoque abaixo do limite informado
+	public List<ProdutoDTO> listarEstoqueBaixo(Integer limite) {
+		return produtoRepository.findAll().stream().filter(p -> p.getEstoque() != null && p.getEstoque() < limite)
+				.map(p -> {
+					ProdutoDTO dto = new ProdutoDTO();
+					dto.setId(p.getId());
+					dto.setNome(p.getNome());
+					dto.setDescricao(p.getDescricao());
+					dto.setPreco(p.getPreco());
+					dto.setEstoque(p.getEstoque());
+					dto.setCategoriaId(p.getCategoria().getId());
+					dto.setCategoriaNome(p.getCategoria().getNome());
+					return dto;
+				}).toList();
+	}
+
+	// ✅ adiciona esse método pra corrigir o erro do controller
+	public List<ProdutoDTO> listarPromocoes(Double precoMaximo, Integer quantidadeMinima) {
+		return produtoRepository.findAll().stream().filter(p -> {
+			boolean ok = true;
+			if (precoMaximo != null) {
+				ok = ok && p.getPreco() <= precoMaximo;
+			}
+			if (quantidadeMinima != null) {
+				ok = ok && p.getEstoque() >= quantidadeMinima;
+			}
+			return ok;
+		}).map(p -> {
+			ProdutoDTO dto = new ProdutoDTO();
+			dto.setId(p.getId());
+			dto.setNome(p.getNome());
+			dto.setDescricao(p.getDescricao());
+			dto.setPreco(p.getPreco());
+			dto.setEstoque(p.getEstoque());
+			dto.setCategoriaId(p.getCategoria().getId());
+			dto.setCategoriaNome(p.getCategoria().getNome());
+			return dto;
+		}).toList();
+	}
 
 }

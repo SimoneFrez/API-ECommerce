@@ -27,7 +27,7 @@ public class Produto implements Serializable {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	@Column(nullable = false)
 	@NotBlank
 	private String nome;
@@ -38,10 +38,10 @@ public class Produto implements Serializable {
 	@Column(nullable = false)
 	@NotNull
 	private Double preco;
-	
+
 	@Column(nullable = false)
 	@NotNull
-	private Integer estoque; 
+	private Integer estoque;
 
 	@ManyToOne
 	@JoinColumn(name = "categoria_id", nullable = false)
@@ -83,11 +83,11 @@ public class Produto implements Serializable {
 	public void setPreco(Double preco) {
 		this.preco = preco;
 	}
-	
+
 	public void setEstoque(Integer estoque) {
 		this.estoque = estoque;
 	}
-	
+
 	public Integer getEstoque() {
 		return estoque;
 	}
@@ -100,4 +100,8 @@ public class Produto implements Serializable {
 		this.categoria = categoria;
 	}
 
+	public Double getPrecoOriginal() {
+
+		return this.preco;
+	}
 }
