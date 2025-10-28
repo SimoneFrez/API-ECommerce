@@ -100,4 +100,16 @@ public class Produto implements Serializable {
 		this.categoria = categoria;
 	}
 
+	@Column
+private Double precoOriginal; // armazena o preço sem desconto
+
+public Double getPrecoOriginal() {
+    return precoOriginal;
+}
+
+public void setPrecoOriginal(Double precoOriginal) {
+    this.precoOriginal = precoOriginal;
+}
+
+
 }

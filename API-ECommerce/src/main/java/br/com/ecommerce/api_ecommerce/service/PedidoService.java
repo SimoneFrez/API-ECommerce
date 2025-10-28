@@ -67,12 +67,9 @@ public class PedidoService {
         HashSet<ItemPedido> itens = new HashSet<>();
 
         for (ItemInsertDTO itemDTO : pddDTO.getItens()) {
-            Produto produto = produtoRepository.findById(itemDTO.getProduto().getId())
-                    .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
-
-            if (produto.getEstoque() < itemDTO.getQuantidade()) {
-                throw new ProdutoSemEstoqueException("Estoque insuficiente para: " + produto.getNome());
-            }
+            
+            Produto produto = produtoRepository.findById(itemDTO.getIdProduto())
+                            .orElseThrow(() -> new RuntimeException("Produto não encontrado"));
 
             ItemPedido item = new ItemPedido(
                     pedido,
@@ -168,6 +165,25 @@ public class PedidoService {
         return dto;
     }
     
+<<<<<<< HEAD
+=======
+    //paginacao
+    public List<String> listarNomesClientes() {
+        System.out.println(">>> Entrou no método listarNomesClientes()");
+
+        return pedidoRepository.findAll()
+                .stream()
+                .map(p -> {
+                    if (p.getCliente() == null) {
+                        System.out.println("⚠ Pedido sem cliente: ID " + p.getId());
+                        return "Cliente não informado (Pedido ID: " + p.getId() + ")";
+                    }
+                    return p.getCliente().getNome();
+                })
+                .distinct()
+                .collect(Collectors.toList());
+    }
+>>>>>>> origin/main
 
 }
 
