@@ -101,15 +101,15 @@ public class Produto implements Serializable {
 	}
 
 	@Column
-private Double precoOriginal; // armazena o preço sem desconto
+	private Double precoOriginal; // armazena o preço sem desconto
 
-public Double getPrecoOriginal() {
-    return precoOriginal;
-}
+	public Double getPrecoOriginal() {
+		return precoOriginal;
+	}
 
-public void setPrecoOriginal(Double precoOriginal) {
-    this.precoOriginal = precoOriginal;
-}
+	public void setPrecoOriginal(Double precoOriginal) {
+		this.precoOriginal = precoOriginal;
+	}
 
 
 }
